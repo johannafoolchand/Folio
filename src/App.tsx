@@ -59,7 +59,7 @@ export default function App(){
   {items.length?items.map(x=><div className="invoice-row" key={x.id}>
    <div className="invoice-title"><div className="invoice-icon"><FileText size={16}/></div><strong>{x.title}</strong></div>
    <span>{dateLabel(x.dueDate)}</span><span className="category-tag">{x.category}</span>
-   <button className={"status "+(x.status==="Payée"?"paid":"")} onClick={()=>togglePaid(x)}>{x.status==="Payée"?<CircleCheck size={13}/>:<Clock size={13}/ >}{x.status}</button>
+   <button className={"status "+(x.status==="Payée"?"paid":"")} onClick={()=>togglePaid(x)}>{x.status==="Payée"?<CircleCheck size={13}/>:<Clock size={13}/>}{x.status}</button>
    <strong className="invoice-amount">{money(x.amount)}</strong>
    <div className="row-actions"><button aria-label="Modifier" onClick={()=>editInvoice(x)}><Pencil size={14}/></button><button aria-label="Supprimer" onClick={()=>deleteInvoice(x.id)}><Trash2 size={14}/></button></div>
   </div>):<div className="empty-state">Aucune facture ne correspond à votre recherche.</div>}
